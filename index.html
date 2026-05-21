@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prépositions de temps – Quiz FJT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e1e30;
+  --card:#162840;
+  --card2:#1c3354;
+  --accent:#E8A020;
+  --accent2:#2472cc;
+  --text:#e8f0ff;
+  --sub:#8bacd4;
+  --ok:#27ae60;
+  --ko:#e74c3c;
+  --border:#2a4570;
+  --radius:12px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 0 3rem}
+.screen{display:none;max-width:680px;margin:0 auto;padding:1.5rem 1rem}
+.screen.active{display:block}
+
+/* ── HOME ── */
+#s-home header{text-align:center;padding:2rem 0 1rem}
+#s-home header h1{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1.2}
+#s-home header p.sub{color:var(--sub);font-size:.9rem;margin-top:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1.2rem 0}
+.chip{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:.3rem .85rem;font-size:.78rem;color:var(--sub);font-weight:600}
+.info-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.5rem;margin:1rem 0}
+.info-box h3{font-size:.9rem;color:var(--accent);margin-bottom:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.info-row:last-child{border-bottom:none}
+.info-row span:last-child{font-weight:700;color:var(--text)}
+.input-group{margin:1.2rem 0}
+.input-group label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:.4rem;font-weight:600}
+.input-group input{width:100%;background:var(--card2);border:2px solid var(--border);border-radius:8px;padding:.7rem 1rem;color:var(--text);font-size:.95rem;font-family:inherit;transition:border-color .2s}
+.input-group input:focus{outline:none;border-color:var(--accent)}
+.btn{display:block;width:100%;padding:1rem;background:var(--accent);color:#0e1e30;font-size:1rem;font-weight:800;border:none;border-radius:var(--radius);cursor:pointer;transition:opacity .2s;margin-top:.5rem}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── QUESTION ── */
+.progress-bar{background:var(--card);border-radius:20px;height:6px;margin-bottom:1.2rem;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:20px;transition:width .4s}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.q-meta .counter{font-size:.8rem;color:var(--sub);font-weight:600}
+.q-meta .badge{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:.2rem .7rem;font-size:.75rem;color:var(--accent);font-weight:700}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.5rem;margin-bottom:1rem}
+.q-card p{font-size:1.05rem;line-height:1.6;font-weight:500}
+.blank{display:inline-block;border-bottom:2px solid var(--accent);min-width:60px;color:var(--accent);font-weight:700;padding:0 4px}
+.opts{display:grid;gap:.6rem;margin-bottom:1rem}
+.opt{background:var(--card);border:2px solid var(--border);border-radius:10px;padding:.85rem 1rem;cursor:pointer;font-size:.93rem;font-weight:500;transition:border-color .2s,background .2s;text-align:left;color:var(--text);display:flex;align-items:center;gap:.7rem}
+.opt .letter{width:26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--sub);flex-shrink:0;transition:background .2s,color .2s}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--card2)}
+.opt.selected{border-color:var(--accent2);background:rgba(36,114,204,.12)}
+.opt.correct{border-color:var(--ok)!important;background:rgba(39,174,96,.12)!important}
+.opt.correct .letter{background:var(--ok);color:white;border-color:var(--ok)}
+.opt.wrong{border-color:var(--ko)!important;background:rgba(231,76,60,.1)!important}
+.opt.wrong .letter{background:var(--ko);color:white;border-color:var(--ko)}
+.opt[disabled]{cursor:not-allowed}
+.feedback{background:var(--card2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:.9rem 1rem;font-size:.87rem;color:#b8d0f0;line-height:1.5;margin-bottom:.8rem;display:none}
+.feedback.show{display:block}
+.verdict{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--ko)}
+.btn-next{display:none;width:100%;padding:.85rem;background:var(--accent2);color:white;font-weight:700;font-size:.95rem;border:none;border-radius:10px;cursor:pointer;margin-top:.4rem}
+.btn-next.show{display:block}
+
+/* ── RESULTS ── */
+.results-hero{text-align:center;padding:2rem 0 1.5rem}
+.score-ring{width:120px;height:120px;margin:0 auto 1rem;position:relative}
+.score-ring svg{width:100%;height:100%}
+.score-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.score-label .pct{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.score-label .frac{font-size:.75rem;color:var(--sub)}
+.results-hero h2{font-size:1.3rem;font-weight:800;margin-bottom:.3rem}
+.results-hero p{color:var(--sub);font-size:.9rem}
+.detail-list{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:1rem 0}
+.detail-item{padding:.85rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.8rem;font-size:.85rem}
+.detail-item:last-child{border-bottom:none}
+.detail-item .ico{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:1px}
+.detail-item .ico.ok{background:var(--ok);color:white}
+.detail-item .ico.ko{background:var(--ko);color:white}
+.detail-item .q-text{flex:1;color:#b8d0f0;line-height:1.4}
+.detail-item .given{font-weight:600;color:var(--ko)}
+.detail-item .correct-ans{font-weight:600;color:var(--ok)}
+.summary-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1rem}
+.summary-card h3{font-size:.8rem;text-transform:uppercase;color:var(--sub);margin-bottom:.8rem;letter-spacing:.06em}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
+.prep-stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem .8rem;font-size:.82rem}
+.prep-stat .name{color:var(--accent);font-weight:700}
+.prep-stat .sc{color:var(--sub);font-size:.75rem}
+.btn-email{display:block;width:100%;padding:.95rem;background:var(--ok);color:white;font-size:.95rem;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;margin-top:.5rem}
+.btn-retry{display:block;width:100%;padding:.85rem;background:var(--card2);color:var(--text);font-size:.9rem;font-weight:600;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;margin-top:.5rem}
+
+@media(max-width:420px){
+  .q-card p{font-size:.95rem}
+  .opt{padding:.7rem .85rem;font-size:.88rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HOME ═══════════════════════════════ -->
+<section id="s-home" class="screen active">
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" style="width:100%;max-width:420px;display:block;margin:0 auto 1rem">
+  <rect width="420" height="160" rx="12" fill="#0d2640"/>
+  <!-- Voie ferrée -->
+  <rect x="0" y="130" width="420" height="10" fill="#1e3a5f"/>
+  <rect x="10" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="50" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="90" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="130" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="170" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="210" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="250" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="290" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="330" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <rect x="370" y="132" width="30" height="6" rx="2" fill="#2e5080"/>
+  <!-- Train corps -->
+  <rect x="30" y="80" width="200" height="50" rx="8" fill="#1e5fa8"/>
+  <rect x="30" y="80" width="200" height="15" rx="8" fill="#2472cc"/>
+  <!-- Fenêtres -->
+  <rect x="45" y="88" width="28" height="20" rx="4" fill="#a8d4ff" opacity="0.9"/>
+  <rect x="85" y="88" width="28" height="20" rx="4" fill="#a8d4ff" opacity="0.9"/>
+  <rect x="125" y="88" width="28" height="20" rx="4" fill="#a8d4ff" opacity="0.9"/>
+  <rect x="165" y="88" width="28" height="20" rx="4" fill="#a8d4ff" opacity="0.9"/>
+  <!-- Nez train -->
+  <polygon points="230,80 270,95 230,130" fill="#1e5fa8"/>
+  <polygon points="230,80 270,95 230,95" fill="#2472cc"/>
+  <circle cx="260" cy="102" r="5" fill="#ffcc00"/>
+  <!-- Roues -->
+  <circle cx="60" cy="131" r="9" fill="#0d2640" stroke="#4a90d9" stroke-width="2"/>
+  <circle cx="100" cy="131" r="9" fill="#0d2640" stroke="#4a90d9" stroke-width="2"/>
+  <circle cx="160" cy="131" r="9" fill="#0d2640" stroke="#4a90d9" stroke-width="2"/>
+  <circle cx="200" cy="131" r="9" fill="#0d2640" stroke="#4a90d9" stroke-width="2"/>
+  <!-- Étoiles -->
+  <circle cx="340" cy="20" r="2" fill="white" opacity="0.6"/>
+  <circle cx="370" cy="40" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="390" cy="15" r="1" fill="white" opacity="0.7"/>
+  <circle cx="310" cy="35" r="1.5" fill="white" opacity="0.4"/>
+  <circle cx="355" cy="55" r="1" fill="white" opacity="0.6"/>
+  <!-- Panneau -->
+  <rect x="295" y="70" width="110" height="50" rx="6" fill="#0a1e33" stroke="#e8a020" stroke-width="1.5"/>
+  <text x="350" y="92" text-anchor="middle" fill="#e8a020" font-family="sans-serif" font-size="9" font-weight="bold">PRÉPOSITIONS</text>
+  <text x="350" y="106" text-anchor="middle" fill="white" font-family="sans-serif" font-size="8">de temps</text>
+  <text x="350" y="116" text-anchor="middle" fill="#7ab8f5" font-family="sans-serif" font-size="7">depuis · pendant · en</text>
+</svg>
+    <h1>Prépositions de temps</h1>
+    <p class="sub">depuis · il y a · pendant · dans · en · de…à · jusqu'à</p>
+  </header>
+  <div class="chips">
+    <span class="chip">🚆 Trains</span>
+    <span class="chip">✈️ Avions</span>
+    <span class="chip">🚌 Bus</span>
+    <span class="chip">🚲 Vélos</span>
+    <span class="chip">⛴ Ferries</span>
+    <span class="chip">🚇 Métro</span>
+  </div>
+  <div class="info-box">
+    <h3>📋 Informations</h3>
+    <div class="info-row"><span>Questions</span><span>20 QCM</span></div>
+    <div class="info-row"><span>Niveau</span><span>A2 / B1</span></div>
+    <div class="info-row"><span>Prépositions</span><span>7 valeurs</span></div>
+    <div class="info-row"><span>Feedback</span><span>Immédiat</span></div>
+    <div class="info-row"><span>Résultats</span><span>Envoyés par e-mail</span></div>
+  </div>
+  <div class="input-group">
+    <label for="inp-nom">Prénom et nom *</label>
+    <input type="text" id="inp-nom" placeholder="Ex : Marie Dupont" autocomplete="name">
+  </div>
+  <div class="input-group">
+    <label for="inp-prenom">Formation / groupe</label>
+    <input type="text" id="inp-prenom" placeholder="Ex : FLE A2 – Groupe 2">
+  </div>
+  <button class="btn" id="btn-start" onclick="startQuiz()" disabled>Commencer le quiz →</button>
+</section>
+
+<!-- ═══════════════════════════════ QUESTION ══════════════════════════ -->
+<section id="s-question" class="screen">
+  <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+  <div class="q-meta">
+    <span class="counter" id="q-counter">Question 1 / 20</span>
+    <span class="badge" id="q-score">Score : 0</span>
+  </div>
+  <div class="q-card"><p id="q-text"></p></div>
+  <div class="opts" id="opts"></div>
+  <div class="feedback" id="feedback">
+    <p class="verdict" id="verdict"></p>
+    <p id="expl-text"></p>
+  </div>
+  <button class="btn-next" id="btn-next" onclick="nextQ()">Continuer →</button>
+</section>
+
+<!-- ═══════════════════════════════ RESULTS ═══════════════════════════ -->
+<section id="s-results" class="screen">
+  <div class="results-hero">
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#1c3354" stroke-width="12"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#E8A020" stroke-width="12"
+          stroke-dasharray="326.7" stroke-dashoffset="326.7"
+          id="ring-circle" stroke-linecap="round" transform="rotate(-90 60 60)"
+          style="transition:stroke-dashoffset 1s ease"/>
+      </svg>
+      <div class="score-label">
+        <div class="pct" id="r-pct">0%</div>
+        <div class="frac" id="r-frac">0/20</div>
+      </div>
+    </div>
+    <h2 id="r-title">Résultats</h2>
+    <p id="r-msg"></p>
+  </div>
+  <div class="summary-card">
+    <h3>Résultats par préposition</h3>
+    <div class="prep-grid" id="prep-grid"></div>
+  </div>
+  <details style="margin-bottom:1rem">
+    <summary style="cursor:pointer;color:var(--sub);font-size:.85rem;padding:.5rem 0">Voir le détail des réponses</summary>
+    <div class="detail-list" id="detail-list"></div>
+  </details>
+  <button class="btn-email" onclick="sendEmail()">📧 Envoyer les résultats</button>
+  <button class="btn-retry" onclick="retryQuiz()">🔄 Recommencer</button>
+</section>
+
+<script>
+var QS = [{"q":"Le TGV Paris-Marseille roule à grande vitesse ___ 1981.","o":["pendant","depuis","il y a","dans"],"a":1,"e":"« Depuis » exprime une durée qui continue jusqu'au présent. Le TGV existe encore aujourd'hui."},{"q":"J'ai acheté mon billet de train ___ deux jours.","o":["depuis","pendant","dans","il y a"],"a":3,"e":"« Il y a » situe un événement dans le passé (deux jours se sont écoulés depuis l'achat)."},{"q":"L'avion a volé au-dessus des nuages ___ trois heures.","o":["depuis","en","pendant","dans"],"a":2,"e":"« Pendant » exprime la durée d'une action passée ou présente."},{"q":"Le prochain métro part ___ cinq minutes.","o":["dans","depuis","pendant","il y a"],"a":0,"e":"« Dans » indique un moment futur (dans = à partir de maintenant + délai)."},{"q":"Le pilote a parcouru 800 km ___ deux heures.","o":["pendant","depuis","en","dans"],"a":2,"e":"« En » exprime le temps nécessaire pour accomplir une action (performance ou durée de réalisation)."},{"q":"Le ferry fait la traversée ___ Calais ___ Douvres en 90 minutes.","o":["depuis … jusqu'à","pendant … en","il y a … dans","de … à"],"a":3,"e":"« De … à » relie deux points géographiques ou temporels (origine → destination)."},{"q":"L'autocar reste en gare ___ 14 h.","o":["depuis","jusqu'à","pendant","dans"],"a":1,"e":"« Jusqu'à » marque la limite temporelle de fin d'une action."},{"q":"Nous attendons le train ___ une heure ! Il est en retard.","o":["depuis","il y a","pendant","en"],"a":0,"e":"« Depuis » + présent = action qui a commencé dans le passé et continue maintenant."},{"q":"Le Concorde a effectué son dernier vol ___ vingt ans.","o":["depuis","il y a","dans","pendant"],"a":1,"e":"« Il y a » place l'événement dans le passé (le vol est terminé, c'était en 2003)."},{"q":"La SNCF a été en grève ___ trois semaines au printemps dernier.","o":["pendant","depuis","en","il y a"],"a":0,"e":"« Pendant » indique la durée d'un événement passé (grève terminée)."},{"q":"Mon vol pour Tokyo décollera ___ deux semaines.","o":["depuis","pendant","il y a","dans"],"a":3,"e":"« Dans » projette dans le futur : le départ aura lieu dans deux semaines."},{"q":"Ce cycliste a roulé ___ Paris ___ Bordeaux en trois jours.","o":["depuis … jusqu'à","pendant … en","de … à","il y a … dans"],"a":2,"e":"« De … à » indique le trajet : point de départ et point d'arrivée."},{"q":"Le RER B relie l'aéroport au centre ___ 35 minutes.","o":["en","pendant","depuis","dans"],"a":0,"e":"« En » mesure le temps de trajet nécessaire pour effectuer le parcours."},{"q":"La compagnie maritime assure des traversées ___ mai ___ septembre.","o":["pendant … en","depuis … jusqu'à","il y a … dans","de … à"],"a":3,"e":"« De … à » délimite une période : entre le début (mai) et la fin (septembre)."},{"q":"L'aéroport de Roissy est ouvert ___ minuit.","o":["depuis","en","jusqu'à","pendant"],"a":2,"e":"« Jusqu'à » indique la limite de fermeture : l'aéroport ferme à minuit."},{"q":"Cette compagnie aérienne propose des vols low-cost ___ 2003.","o":["il y a","depuis","pendant","dans"],"a":1,"e":"« Depuis » + présent = situation qui a commencé en 2003 et continue aujourd'hui."},{"q":"___ combien de temps attendez-vous votre correspondance ?","o":["Pendant","Dans","Il y a","Depuis"],"a":3,"e":"« Depuis » interroge sur une durée qui a commencé dans le passé et se prolonge."},{"q":"Le réseau de tramway sera étendu ___ trois ans.","o":["dans","en","pendant","depuis"],"a":0,"e":"« Dans » situe l'événement futur : l'extension aura lieu dans trois ans."},{"q":"Ce routier conduit ___ 14 h ___ 22 h sans interruption.","o":["depuis … jusqu'à","de … à","pendant … en","il y a … dans"],"a":1,"e":"« De … à » encadre un créneau horaire : début à 14 h, fin à 22 h."},{"q":"La voiture est restée en panne sur l'autoroute ___ l'intervention des secours.","o":["depuis","pendant","jusqu'à","en"],"a":2,"e":"« Jusqu'à » marque la fin de la situation : la panne a duré jusqu'au moment des secours."}];
+var EMAIL = "r.fabbri@fjt-tarbes.fr";
+var PREPS = ["depuis","il y a","pendant","dans","en","de … à","jusqu'à"];
+var cur = 0, score = 0, answered = false;
+var userName = "", userGroup = "";
+var userAnswers = [];
+
+// Activer bouton start
+document.getElementById('inp-nom').addEventListener('input', function(){
+  document.getElementById('btn-start').disabled = this.value.trim().length < 2;
+});
+
+function startQuiz(){
+  userName = document.getElementById('inp-nom').value.trim();
+  userGroup = document.getElementById('inp-prenom').value.trim();
+  cur = 0; score = 0; answered = false; userAnswers = [];
+  showScreen('s-question');
+  loadQ();
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function loadQ(){
+  var q = QS[cur];
+  answered = false;
+  document.getElementById('q-counter').textContent = 'Question ' + (cur+1) + ' / 20';
+  document.getElementById('q-score').textContent = 'Score : ' + score;
+  document.getElementById('pbar').style.width = (cur/20*100) + '%';
+  // Question : remplacer ___ par un visuel
+  var txt = q.q.replace(/___/g, '<span class="blank">___</span>');
+  document.getElementById('q-text').innerHTML = txt;
+  var optsDiv = document.getElementById('opts');
+  optsDiv.innerHTML = '';
+  var letters = ['A','B','C','D'];
+  q.o.forEach(function(opt, i){
+    var btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = '<span class="letter">' + letters[i] + '</span>' + opt;
+    btn.setAttribute('data-i', i);
+    btn.onclick = function(){ if(!answered) selectOpt(i); };
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById('feedback').classList.remove('show');
+  document.getElementById('btn-next').classList.remove('show');
+}
+
+function selectOpt(chosen){
+  if(answered) return;
+  answered = true;
+  var q = QS[cur];
+  var correct = q.a;
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function(btn){ btn.disabled = true; });
+  var ok = chosen === correct;
+  if(ok) score++;
+  userAnswers.push({qi: cur, chosen: chosen, ok: ok});
+  opts[chosen].classList.add(ok ? 'correct' : 'wrong');
+  if(!ok) opts[correct].classList.add('correct');
+  var fb = document.getElementById('feedback');
+  var vd = document.getElementById('verdict');
+  vd.className = 'verdict ' + (ok ? 'ok' : 'ko');
+  vd.textContent = ok ? '✓ Bonne réponse !' : '✗ Pas tout à fait…';
+  document.getElementById('expl-text').textContent = q.e;
+  fb.classList.add('show');
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function nextQ(){
+  cur++;
+  if(cur >= 20){ showResults(); return; }
+  loadQ();
+}
+
+function showResults(){
+  showScreen('s-results');
+  var pct = Math.round(score/20*100);
+  document.getElementById('r-pct').textContent = pct + '%';
+  document.getElementById('r-frac').textContent = score + '/20';
+  // Ring
+  setTimeout(function(){
+    var offset = 326.7 * (1 - pct/100);
+    document.getElementById('ring-circle').style.strokeDashoffset = offset;
+  }, 100);
+  var msgs = [
+    [0,39,'Continuez à travailler les prépositions de temps, vous allez y arriver ! 💪'],
+    [40,59,'Bon début ! Revoyez les différences entre « depuis », « il y a » et « pendant ». 📚'],
+    [60,79,'Bien joué ! Quelques prépositions à consolider encore. 👍'],
+    [80,99,'Excellent travail ! Vous maîtrisez bien les prépositions de temps. 🌟'],
+    [100,100,'Parfait ! 20/20 ! Champion(ne) des prépositions de temps ! 🏆']
+  ];
+  var msg = msgs[0][2];
+  msgs.forEach(function(m){ if(pct >= m[0] && pct <= m[1]) msg = m[2]; });
+  document.getElementById('r-title').textContent = pct >= 80 ? '🎉 Bravo, ' + userName + ' !' : 'Résultats de ' + userName;
+  document.getElementById('r-msg').textContent = msg;
+  // Résultats par préposition
+  var prepScores = {};
+  PREPS.forEach(function(p){ prepScores[p] = {ok:0,total:0}; });
+  userAnswers.forEach(function(ua){
+    var q = QS[ua.qi];
+    // Détecter la préposition correcte dans les options
+    var correct_opt = q.o[q.a].toLowerCase();
+    var matched = null;
+    PREPS.forEach(function(p){
+      if(correct_opt.indexOf(p.replace(' … ',' ')) !== -1 || p.replace(' … ',' ').indexOf(correct_opt) !== -1 || correct_opt === p) matched = p;
+    });
+    // Fallback : chercher dans la question
+    if(!matched){
+      PREPS.forEach(function(p){
+        var pk = p.replace(' … ',' ');
+        if(q.q.toLowerCase().indexOf(pk) !== -1) matched = p;
+      });
+    }
+    if(!matched) matched = PREPS[ua.qi % PREPS.length];
+    prepScores[matched].total++;
+    if(ua.ok) prepScores[matched].ok++;
+  });
+  var grid = document.getElementById('prep-grid');
+  grid.innerHTML = '';
+  PREPS.forEach(function(p){
+    var ps = prepScores[p];
+    if(ps.total === 0) return;
+    var pct2 = Math.round(ps.ok/ps.total*100);
+    var div = document.createElement('div');
+    div.className = 'prep-stat';
+    div.innerHTML = '<div class="name">' + p + '</div><div class="sc">' + ps.ok + '/' + ps.total + ' (' + pct2 + '%)</div>';
+    grid.appendChild(div);
+  });
+  // Détail
+  var dl = document.getElementById('detail-list');
+  dl.innerHTML = '';
+  userAnswers.forEach(function(ua, idx){
+    var q = QS[ua.qi];
+    var div = document.createElement('div');
+    div.className = 'detail-item';
+    var icoClass = ua.ok ? 'ok' : 'ko';
+    var icoSymbol = ua.ok ? '✓' : '✗';
+    var extra = ua.ok ? '' : '<br><span class="given">Votre réponse : ' + q.o[ua.chosen] + '</span> · <span class="correct-ans">Bonne réponse : ' + q.o[q.a] + '</span>';
+    div.innerHTML = '<div class="ico ' + icoClass + '">' + icoSymbol + '</div><div class="q-text"><strong>' + (idx+1) + '.</strong> ' + q.q + extra + '</div>';
+    dl.appendChild(div);
+  });
+}
+
+function sendEmail(){
+  var pct = Math.round(score/20*100);
+  var now = new Date().toLocaleString('fr-FR');
+  var lines = ['Quiz : Prépositions de temps', 'Apprenant(e) : ' + userName];
+  if(userGroup) lines.push('Groupe : ' + userGroup);
+  lines.push('Score : ' + score + '/20 (' + pct + '%)');
+  lines.push('Date : ' + now);
+  lines.push('');
+  lines.push('── Détail des réponses ──');
+  userAnswers.forEach(function(ua, i){
+    var q = QS[ua.qi];
+    var status = ua.ok ? '✓' : '✗';
+    lines.push((i+1) + '. ' + status + ' ' + q.q);
+    if(!ua.ok) lines.push('   Donné : ' + q.o[ua.chosen] + ' | Correct : ' + q.o[q.a]);
+  });
+  window.location.href = 'mailto:' + EMAIL
+    + '?subject=' + encodeURIComponent('[Quiz FJT] Prépositions de temps – ' + userName + ' – ' + pct + '%')
+    + '&body=' + encodeURIComponent(lines.join('\n'));
+}
+
+function retryQuiz(){
+  showScreen('s-home');
+  document.getElementById('inp-nom').value = '';
+  document.getElementById('inp-prenom').value = '';
+  document.getElementById('btn-start').disabled = true;
+}
+</script>
+</body>
+</html>
